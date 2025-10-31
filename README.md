@@ -1,77 +1,54 @@
-Expenzo 💸 — Expense Tracker using Next.js 15 (App Router), Prisma, MySQL, and Firebase Authentication.
+# 💸 Expenzo — Smart Expense Tracker  
+**Built by Gaurish Todi (23BCI0262)**  
 
-## Getting Started
+> A full-stack **DBMS-based Expense Tracking System** integrating **MySQL**, **Prisma ORM**, **Next.js 15**, **React**, and **Firebase Authentication**.  
+> Expenzo demonstrates practical **Database Management System (DBMS)** principles such as schema design, indexing, normalization, and referential integrity — implemented in a real-world web application.
 
-1) Environment variables
+---
 
-Create a `.env.local` with:
+## 🚀 Tech Stack
 
-DATABASE_URL="mysql://gaurish:Iamgolu%400205@localhost:3306/expenzo_db"
-NEXT_PUBLIC_FIREBASE_API_KEY="AIzaSyDfi8BRh_t7MakDDDOl0nfJxoKz3XQVRXo"
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="expenzo-dbms.firebaseapp.com"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="expenzo-dbms"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="expenzo-dbms.firebasestorage.app"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="711504722854"
-NEXT_PUBLIC_FIREBASE_APP_ID="1:711504722854:web:359cc34d864dd03815ad67"
+| Layer | Technologies Used |
+|-------|--------------------|
+| **Frontend** | React, Next.js 15, TailwindCSS |
+| **Backend** | Next.js API Routes, Prisma ORM |
+| **Database** | MySQL (Relational Model) |
+| **Authentication** | Firebase Authentication |
+| **Visualization** | Recharts (Pie Charts, Dashboard Graphs) |
+| **Styling & UI** | TailwindCSS + Animations |
+| **Hosting** | Local MySQL Console / Connected Environment |
 
-Optionally, for server-side token verification without ADC:
-FIREBASE_SERVICE_ACCOUNT='{"project_id":"expenzo-dbms", ... }'
+---
 
-2) MySQL database
+## 🧩 Database Design (DBMS Focused)
+## 🧭 Database Schema (ER Diagram)
 
-Run the SQL to create DB and user (if needed):
+The following Mermaid diagram visualizes the relationships between the tables in **Expenzo**’s MySQL database.
 
-```bash
-mysql -u root -p < scripts/create_db.sql
-```
 
-3) Prisma schema and seed
 
-Set env for one-off commands in PowerShell:
+    USER {
+        INT user_id PK
+        STRING firebase_uid UNIQUE
+        STRING name
+        STRING email UNIQUE
+    }
 
-```powershell
-$env:DATABASE_URL="mysql://gaurish:Iamgolu%400205@localhost:3306/expenzo_db"
-npx prisma generate
-npx prisma db push
-npm run db:seed
-```
+    CATEGORY {
+        INT category_id PK
+        STRING category_name UNIQUE
+    }
 
-4) Run the development server:
+    TRANSACTION {
+        INT transaction_id PK
+        INT user_id FK
+        INT category_id FK
+        STRING title
+        DECIMAL amount
+        DATE date
+        STRING notes
+    }
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    USER ||--o{ TRANSACTION : creates
+    CATEGORY ||--o{ TRANSACTION : categorizes
 
-Open [http://localhost:3000](http://localhost:3000) with your browser.
-
-API routes
-
-- POST `/api/transactions` — Add transaction (Bearer Firebase ID token)
-- GET `/api/transactions` — List transactions (supports `?categoryId=&from=&to=`)
-- PUT `/api/transactions/:id` — Update
-- DELETE `/api/transactions/:id` — Delete
-- GET `/api/categories` — List categories
-- POST `/api/auth/ensure-user` — Upsert user record on first login
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Credits
-
-Built by Gaurish Todi (23BCI0262)
-
-Check out the [ER Diagram](./ERD.md) for schema overview.
